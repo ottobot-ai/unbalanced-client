@@ -14,7 +14,9 @@ Current repo contents include:
 - an initial typed Python client skeleton
 - a read-only facade for safe inspection
 - a status script for live probing
+- a polling watcher for live progress observation
 - basic planner helpers for dry-run-oriented workflows
+- a post-move verification checklist
 
 This is **not** yet a production-ready scheduler or unattended mover.
 
@@ -45,6 +47,8 @@ The scaffold currently supports:
 - reading Unbalanced logs
 - fetching a consolidated read-only snapshot
 - rendering a human-readable status summary
+- exporting the snapshot as JSON
+- polling operation progress without mutating server state
 
 ## Read-only usage
 
@@ -58,6 +62,18 @@ Skip the log tail if desired:
 
 ```bash
 python3 scripts/read_status.py http://example-host:7090 --no-logs
+```
+
+Emit machine-readable JSON:
+
+```bash
+python3 scripts/read_status.py http://example-host:7090 --format json
+```
+
+Watch progress in read-only mode:
+
+```bash
+python3 scripts/watch_status.py http://example-host:7090 --interval 60 --until-inactive
 ```
 
 ## Safety stance
@@ -76,6 +92,8 @@ This project is being built with conservative defaults:
 - `docs/openapi-unbalanced-derived.yaml` — first-cut OpenAPI document for REST routes
 - `src/unbalanced_client/` — Python package
 - `scripts/read_status.py` — read-only CLI probe
+- `scripts/watch_status.py` — read-only polling watcher
+- `docs/post-move-verification-checklist.md` — operator checklist after a run
 - `tests/` — reserved for integration and contract tests
 
 ## Installation
