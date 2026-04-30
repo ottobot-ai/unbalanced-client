@@ -33,8 +33,8 @@ Payload:
 ```json
 {
   "source": "disk1/media/TV Shows",
-  "targets": ["disk4"],
-  "selected": ["Bones", "Justified"]
+  "targets": ["disk2"],
+  "selected": ["Show A", "Show B"]
 }
 ```
 
