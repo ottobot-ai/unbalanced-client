@@ -1,49 +1,88 @@
 # unbalanced-client
 
-Thin Python client for the Unraid Unbalanced plugin.
+A thin Python client for the Unraid **Unbalanced** plugin.
 
-Status: early scaffold.
+This project is intended to make Unbalanced easier to inspect, script, and eventually automate safely from Python, with a **dry-run-first** posture.
 
-This repo currently contains:
-- a source-derived REST API spec
-- a source-derived websocket topic/schema doc
-- a typed Python client skeleton
-- guardrails for dry-run-first automation
+## Status
 
-## Scope
+Early scaffold.
 
-This client is intended to:
-- inspect Unbalanced state/config/history/tree
-- connect to its websocket command channel
-- support safe dry-run planning flows first
+Current repo contents include:
+- source-derived REST API documentation
+- source-derived websocket topic and payload documentation
+- an initial typed Python client skeleton
+- basic planner helpers for dry-run-oriented workflows
 
-This client is **not** yet a production scheduler.
+This is **not** yet a production-ready scheduler or unattended mover.
 
-## Architecture
+## Why this exists
 
-Unbalanced uses two transports:
-- REST under `/api`
-- websocket at `/ws`
+Unbalanced exposes a mix of:
+- REST endpoints for config, state, history, tree browsing, and logs
+- websocket messages for planning and transfer operations
 
-Planning and execution are websocket-driven.
+That split makes ad hoc scripting possible, but awkward. This repo aims to provide:
+- typed models for Unbalanced data structures
+- a small REST client
+- a small websocket client
+- safe helper functions for plan-first workflows
+- a foundation for later reporting and guarded automation
 
-## Current safety stance
+## Current capabilities
 
-- default to read-only and dry-run
-- do not auto-toggle config flags silently
-- do not perform unattended move/copy operations yet
-- prefer explicit human approval before execution commands
+The scaffold currently supports:
+- reading auth status
+- reading config
+- reading state
+- reading storage info
+- reading current operation
+- reading history
+- browsing tree branches
+- locating share paths across disks
+- reading Unbalanced logs
+- opening a websocket session
+- sending initial scatter/gather planning commands
 
-## Layout
+## Safety stance
 
-- `docs/rest-api-derived.md` — human-readable REST spec
-- `docs/ws-topics-derived.md` — human-readable websocket protocol doc
-- `docs/openapi-unbalanced-derived.yaml` — first-cut OpenAPI for REST endpoints
-- `src/unbalanced_client/` — Python package scaffold
+This project is being built with conservative defaults:
+- prefer read-only inspection first
+- prefer dry-run planning before any transfer action
+- do not silently mutate config
+- do not enable unattended move/copy flows yet
+- require explicit operator intent before execution-oriented helpers mature
 
-## Next steps
+## Repository layout
 
-1. finish exact model coverage for all websocket payload variants
-2. add integration tests against a local target
-3. add a dry-run planner helper
-4. add a reporting layer and later a guarded scheduler
+- `docs/rest-api-derived.md` — human-readable derived REST reference
+- `docs/ws-topics-derived.md` — human-readable derived websocket reference
+- `docs/openapi-unbalanced-derived.yaml` — first-cut OpenAPI document for REST routes
+- `src/unbalanced_client/` — Python package
+- `tests/` — reserved for integration and contract tests
+
+## Installation
+
+Project packaging is scaffolded with `pyproject.toml`.
+
+Dependencies currently include:
+- `httpx`
+- `pydantic`
+- `websockets`
+
+## Development focus
+
+Near-term priorities:
+1. complete model fidelity for remaining payload variants
+2. add real dry-run integration tests against a live Unbalanced instance
+3. add safer higher-level planning helpers
+4. document operational guardrails before execution helpers expand
+5. add reporting and scheduling layers later
+
+## Source basis
+
+The derived docs and models in this repo were built from source inspection of the Unbalanced project rather than guessed from the web UI alone. That includes backend handlers, domain structs, and frontend transport usage.
+
+## Warning
+
+If you point this client at a live Unbalanced instance, treat websocket execution topics as potentially destructive unless you are intentionally staying in dry-run mode and understand the server’s current configuration.
