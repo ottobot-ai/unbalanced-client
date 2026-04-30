@@ -6,12 +6,14 @@ This project is intended to make Unbalanced easier to inspect, script, and event
 
 ## Status
 
-Early scaffold.
+Early scaffold with a usable **read-only** path.
 
 Current repo contents include:
 - source-derived REST API documentation
 - source-derived websocket topic and payload documentation
 - an initial typed Python client skeleton
+- a read-only facade for safe inspection
+- a status script for live probing
 - basic planner helpers for dry-run-oriented workflows
 
 This is **not** yet a production-ready scheduler or unattended mover.
@@ -29,7 +31,7 @@ That split makes ad hoc scripting possible, but awkward. This repo aims to provi
 - safe helper functions for plan-first workflows
 - a foundation for later reporting and guarded automation
 
-## Current capabilities
+## Current read-only capabilities
 
 The scaffold currently supports:
 - reading auth status
@@ -41,8 +43,22 @@ The scaffold currently supports:
 - browsing tree branches
 - locating share paths across disks
 - reading Unbalanced logs
-- opening a websocket session
-- sending initial scatter/gather planning commands
+- fetching a consolidated read-only snapshot
+- rendering a human-readable status summary
+
+## Read-only usage
+
+Run the status script against a live instance:
+
+```bash
+python3 scripts/read_status.py http://example-host:7090
+```
+
+Skip the log tail if desired:
+
+```bash
+python3 scripts/read_status.py http://example-host:7090 --no-logs
+```
 
 ## Safety stance
 
@@ -59,6 +75,7 @@ This project is being built with conservative defaults:
 - `docs/ws-topics-derived.md` — human-readable derived websocket reference
 - `docs/openapi-unbalanced-derived.yaml` — first-cut OpenAPI document for REST routes
 - `src/unbalanced_client/` — Python package
+- `scripts/read_status.py` — read-only CLI probe
 - `tests/` — reserved for integration and contract tests
 
 ## Installation
@@ -73,8 +90,8 @@ Dependencies currently include:
 ## Development focus
 
 Near-term priorities:
-1. complete model fidelity for remaining payload variants
-2. add real dry-run integration tests against a live Unbalanced instance
+1. add real read-only integration tests against a live Unbalanced instance
+2. complete model fidelity for remaining payload variants
 3. add safer higher-level planning helpers
 4. document operational guardrails before execution helpers expand
 5. add reporting and scheduling layers later
