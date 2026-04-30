@@ -1,0 +1,82 @@
+openapi: 3.1.0
+info:
+  title: Unbalanced Derived REST API
+  version: 0.1.0
+  description: Source-derived REST API description for the Unraid Unbalanced plugin.
+servers:
+  - url: http://example-host:7090
+paths:
+  /api/auth/status:
+    get:
+      operationId: getAuthStatus
+      responses:
+        '200':
+          description: Auth status
+  /api/auth/login:
+    post:
+      operationId: login
+  /api/auth/setup:
+    post:
+      operationId: setupAuth
+  /api/auth/logout:
+    post:
+      operationId: logout
+  /api/config:
+    get:
+      operationId: getConfig
+  /api/state:
+    get:
+      operationId: getState
+  /api/storage:
+    get:
+      operationId: getStorage
+  /api/operation:
+    get:
+      operationId: getOperation
+  /api/history:
+    get:
+      operationId: getHistory
+  /api/tree/{route}:
+    get:
+      operationId: getTree
+      parameters:
+        - in: path
+          name: route
+          required: true
+          schema: { type: string }
+        - in: query
+          name: id
+          required: true
+          schema: { type: string }
+  /api/locate/{route}:
+    get:
+      operationId: locate
+      parameters:
+        - in: path
+          name: route
+          required: true
+          schema: { type: string }
+  /api/logs:
+    get:
+      operationId: getLogs
+  /api/config/dryRun:
+    put:
+      operationId: toggleDryRun
+  /api/config/notifyPlan:
+    put:
+      operationId: setNotifyPlan
+  /api/config/notifyTransfer:
+    put:
+      operationId: setNotifyTransfer
+  /api/config/reservedSpace:
+    put:
+      operationId: setReservedSpace
+  /api/config/rsyncArgs:
+    put:
+      operationId: setRsyncArgs
+  /api/config/verbosity:
+    put:
+      operationId: setVerbosity
+  /api/config/refreshRate:
+    put:
+      operationId: setRefreshRate
