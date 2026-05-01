@@ -1,0 +1,38 @@
+services:
+  unbalanced-advisor:
+    build: .
+    container_name: unbalanced-advisor
+    restart: unless-stopped
+    environment:
+      UNBALANCED_URL: http://example-host:7090
+      POLL_INTERVAL_SECONDS: 300
+      SNAPSHOT_RETENTION: 288
+      STATE_DIR: /data
+      POSTGRES_DSN: postgresql://advisor:advisor@postgres:5432/unbalanced_advisor
+      UNRAID_BASE_URL: http://example-host:7090
+      SMARTCTL_BIN: smartctl
+      ENABLE_SMART_COLLECTION: "false"
+      # Optional future integration:
+      # SCRUTINY_URL: http://example-host:8080
+    volumes:
+      - /mnt/user/appdata/unbalanced-advisor:/data
+      # For read-only SMART collection, expose only what you need:
+      # - /dev:/dev:ro
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:16
+    container_name: unbalanced-advisor-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: unbalanced_advisor
+      POSTGRES_USER: advisor
+      POSTGRES_PASSWORD: advisor
+    volumes:
+      - /mnt/user/appdata/unbalanced-advisor-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U advisor -d unbalanced_advisor"]
+      interval: 30s
+      timeout: 5s
+      retries: 5

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime
 from math import isfinite
+from typing import Any
 
 from .read_only import ReadOnlySnapshot
 
@@ -22,6 +23,19 @@ def _fmt_dt(value: datetime | None) -> str:
     if value is None:
         return "unknown"
     return value.isoformat()
+
+
+def snapshot_to_dict(snapshot: ReadOnlySnapshot) -> dict[str, Any]:
+    operation = None if snapshot.operation is None else snapshot.operation.model_dump(mode="json")
+    return {
+        "auth": snapshot.auth.model_dump(mode="json"),
+        "config": snapshot.config.model_dump(mode="json"),
+        "state": snapshot.state.model_dump(mode="json"),
+        "operation": operation,
+        "history": snapshot.history.model_dump(mode="json"),
+        "storage": snapshot.storage.model_dump(mode="json"),
+        "logs": list(snapshot.logs),
+    }
 
 
 def render_snapshot(snapshot: ReadOnlySnapshot) -> str:
